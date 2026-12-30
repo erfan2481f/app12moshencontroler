@@ -26,6 +26,8 @@ jobs:
           curl -fsSL https://github.com/ch-bas/rocketbox-threejs/releases/download/v0.1.0/rocketbox-threejs-high.zip -o /tmp/r.zip
           unzip -j -o /tmp/r.zip '*Male_Adult_01.high.glb' '*Female_Adult_01.high.glb' '*LICENSE*' '*CREDITS*' -d $A
           curl -fsSL https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/1/pose_landmarker_lite.task -o $A/pose.task
+          curl -fsSL https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_full/float16/1/pose_landmarker_full.task -o $A/full.task
+          curl -fsSL https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task -o $A/hand.task
           P=https://dl.polyhaven.org/file/ph-assets; mkdir -p $A/../env $A/../tex
           for n in studio_small_09 moonless_golf venice_sunset satara_night kloofendal_48d_partly_cloudy_puresky the_sky_is_on_fire; do
             curl -fsSL $P/HDRIs/hdr/2k/${n}_2k.hdr -o $A/../env/$n.hdr || echo "::warning::missing $n"
