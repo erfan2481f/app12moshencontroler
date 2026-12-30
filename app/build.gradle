@@ -1,0 +1,11 @@
+plugins { id "com.android.application" }
+def pw = rootProject.file("signing/pass.txt").text.trim()
+android {
+  namespace "com.motionarena.game"
+  compileSdk 36
+  defaultConfig { applicationId "com.motionarena.game"; minSdk 26; targetSdk 36
+    versionCode((System.getenv("GITHUB_RUN_NUMBER") ?: "1") as Integer); versionName "1.0" }
+  signingConfigs { release { storeFile rootProject.file("signing/release.p12"); storeType "pkcs12"; storePassword pw; keyAlias "release"; keyPassword pw } }
+  buildTypes { release { signingConfig signingConfigs.release } }
+}
+dependencies { implementation "androidx.webkit:webkit:1.12.1" }
