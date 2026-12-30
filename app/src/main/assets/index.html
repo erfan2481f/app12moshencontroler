@@ -12,5 +12,7 @@ header{padding:40px 20px 0;text-align:center}h1{font-size:42px;font-weight:900;t
 section{padding:12px 14px 30px}nav{display:flex;gap:8px;justify-content:center}nav button{background:#ffffff14;border:1px solid #fff3;border-radius:99px;padding:8px 18px}nav .on{background:#1fd6c1;color:#071030;font-weight:800}
 section div{display:flex;gap:10px;overflow-x:auto;padding:14px 0;scroll-snap-type:x mandatory}
 .c{flex:0 0 62%;scroll-snap-align:center;margin:0;min-height:210px;background:var(--g);border:1px solid #fff4;border-radius:28px}.c b{display:block;font-size:60px}em{display:inline-block;margin-top:12px;font:700 13px sans-serif;background:#0006;border-radius:99px;padding:5px 12px}
+@media (orientation:landscape){header{display:none}.c{min-height:140px;flex-basis:30%}.c b{font-size:36px}}
+section div{display:grid!important;grid-template-columns:1fr 1fr;max-height:44vh;overflow-y:auto}.c{min-height:140px!important}.c b{font-size:38px!important}.c small{font-size:11px}
 </style><video id="cam" playsinline muted></video><div id="hud"></div><div id="ui"></div>
 <script type="importmap">{"imports":{"three":"./lib/three/build/three.module.js","three/addons/":"./lib/three/jsm/"}}</script><script type="module" src="game.js"></script>
