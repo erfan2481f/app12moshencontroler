@@ -1,1 +1,30 @@
-
+name: Build signed APK
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: {distribution: temurin, java-version: 17}
+      - uses: gradle/actions/setup-gradle@v4
+        with: {gradle-version: '8.13'}
+      - name: Download pose AI and 3D engine
+        run: |
+          set -e
+          A=app/src/main/assets/lib; mkdir -p $A/wasm
+          M=https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14
+          curl -fsSL $M/vision_bundle.mjs -o $A/vision.js
+          for f in vision_wasm_internal vision_wasm_nosimd_internal; do
+            curl -fsSL $M/wasm/$f.js -o $A/wasm/$f.js
+            curl -fsSL $M/wasm/$f.wasm -o $A/wasm/$f.wasm
+          done
+          curl -fsSL https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js -o $A/three.js
+          curl -fsSL https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/1/pose_landmarker_lite.task -o $A/pose.task
+      - run: gradle assembleRelease bundleRelease
+      - uses: actions/upload-artifact@v4
+        with:
+          name: MotionArena-signed
+          path: |
+            app/build/outputs/apk/release/*.apk
+            app/build/outputs/bundle/release/*.aab
