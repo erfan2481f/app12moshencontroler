@@ -15,6 +15,7 @@ jobs:
           A=app/src/main/assets/lib; mkdir -p $A/wasm
           M=https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14
           curl -fsSL $M/vision_bundle.mjs -o $A/vision.js
+          curl -fsSL $M/vision_bundle.cjs -o $A/vision_cjs.js || echo "::warning::no worker build"
           for f in vision_wasm_internal vision_wasm_nosimd_internal; do
             curl -fsSL $M/wasm/$f.js -o $A/wasm/$f.js
             curl -fsSL $M/wasm/$f.wasm -o $A/wasm/$f.wasm
@@ -23,18 +24,18 @@ jobs:
           J=package/examples/jsm; mkdir -p $A/three/jsm/libs
           cp -r package/build $A/three/; cp -r $J/loaders $J/utils $J/environments $J/postprocessing $J/shaders $J/objects $A/three/jsm/
           cp $J/libs/meshopt_decoder.module.js $A/three/jsm/libs/; rm -rf package three-*.tgz
-          curl -fsSL https://github.com/ch-bas/rocketbox-threejs/releases/download/v0.1.0/rocketbox-threejs-high.zip -o /tmp/r.zip
-          unzip -j -o /tmp/r.zip '*Male_Adult_01.high.glb' '*Female_Adult_01.high.glb' '*LICENSE*' '*CREDITS*' -d $A
+          curl -fsSL https://github.com/ch-bas/rocketbox-threejs/releases/download/v0.1.0/rocketbox-threejs-mid.zip -o /tmp/r.zip
+          unzip -j -o /tmp/r.zip '*Male_Adult_01.mid.glb' '*Female_Adult_01.mid.glb' '*LICENSE*' '*CREDITS*' -d $A
           curl -fsSL https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/1/pose_landmarker_lite.task -o $A/pose.task
           curl -fsSL https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_full/float16/1/pose_landmarker_full.task -o $A/full.task
           curl -fsSL https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task -o $A/hand.task
           P=https://dl.polyhaven.org/file/ph-assets; mkdir -p $A/../env $A/../tex
           for n in studio_small_09 moonless_golf venice_sunset satara_night kloofendal_48d_partly_cloudy_puresky the_sky_is_on_fire; do
-            curl -fsSL $P/HDRIs/hdr/2k/${n}_2k.hdr -o $A/../env/$n.hdr || echo "::warning::missing $n"
+            curl -fsSL $P/HDRIs/hdr/1k/${n}_1k.hdr -o $A/../env/$n.hdr || echo "::warning::missing $n"
           done
           for n in wood_floor_deck metal_plate aerial_grass_rock asphalt_02 snow_02; do
             for m in diff nor_gl rough; do
-              curl -fsSL $P/Textures/jpg/2k/$n/${n}_${m}_2k.jpg -o $A/../tex/${n}_${m}.jpg || echo "::warning::missing $n $m"
+              curl -fsSL $P/Textures/jpg/1k/$n/${n}_${m}_1k.jpg -o $A/../tex/${n}_${m}.jpg || echo "::warning::missing $n $m"
             done
           done
       - run: gradle assembleRelease bundleRelease
