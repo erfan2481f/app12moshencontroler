@@ -33,7 +33,7 @@ jobs:
           for n in studio_small_09 moonless_golf venice_sunset satara_night kloofendal_48d_partly_cloudy_puresky the_sky_is_on_fire; do
             curl -fsSL $P/HDRIs/hdr/1k/${n}_1k.hdr -o $A/../env/$n.hdr || echo "::warning::missing $n"
           done
-          for n in wood_floor_deck metal_plate aerial_grass_rock asphalt_02 snow_02; do
+          for n in wood_floor_deck metal_plate aerial_grass_rock asphalt_02 snow_02 cliff_side; do
             for m in diff nor_gl rough; do
               curl -fsSL $P/Textures/jpg/1k/$n/${n}_${m}_1k.jpg -o $A/../tex/${n}_${m}.jpg || echo "::warning::missing $n $m"
             done
